@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KRONOS // Institutional Tech & Quantum Analytics</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        premiumDark: '#030712',
+                        premiumLight: '#F8FAFC',
+                        corporateBlue: '#3B82F6',
+                        emeraldNeo: '#00F5D4',
+                        goldLux: '#D4AF37',
+                        slateCard: '#0B1329'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts & Lucide Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            background-color: #030712;
+            color: #F8FAFC;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Curseur Pro Intelligent */
+        #pro-cursor {
+            width: 6px;
+            height: 6px;
+            background: #00F5D4;
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 10000;
+            transition: transform 0.1s ease;
+        }
+        #pro-cursor-ring {
+            width: 30px;
+            height: 30px;
+            border: 1px solid rgba(0, 245, 212, 0.3);
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Glassmorphism Premium */
+        .pro-glass {
+            background: rgba(11, 19, 41, 0.6);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Sécuriser la transition de couleur globale */
+        .section-transition {
+            transition: background-color 1s ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased select-none section-transition">
+
+    <!-- CURSEUR MATRICIEL -->
+    <div id="pro-cursor" class="hidden lg:block"></div>
+    <div id="pro-cursor-ring" class="hidden lg:block"></div>
+
+    <!-- LE MOTEUR 3D MUTANT GLOBAL -->
+    <canvas id="quantum-canvas" class="fixed top-0 left-0 w-full h-full -z-10 pointer-events-none"></canvas>
+
+    <!-- NAVBAR CORPORATE SÉCURISÉE -->
+    <nav class="fixed top-0 left-0 w-full z-50 bg-premiumDark/40 backdrop-blur-md border-b border-white/5 py-5 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-corporateBlue to-emeraldNeo flex items-center justify-center font-bold text-dark text-sm tracking-tighter">K</div>
+                <span class="text-lg font-bold tracking-wider uppercase">KRONOS <span class="text-emeraldNeo text-xs font-mono">v2.6</span></span>
+            </div>
+            <div class="hidden md:flex space-x-10 text-xs font-medium uppercase tracking-widest text-slate-400">
+                <a href="#solutions" class="hover:text-white transition-colors cursor-target">Solutions</a>
+                <a href="#data" class="hover:text-white transition-colors cursor-target">Analyse</a>
+                <a href="#metrics" class="hover:text-white transition-colors cursor-target">Performances</a>
+                <a href="#partners" class="hover:text-white transition-colors cursor-target">Partenaires</a>
+            </div>
+            <a href="#portal" class="pro-glass px-5 py-2.5 rounded-lg text-xs uppercase tracking-wider font-semibold border border-emeraldNeo/30 text-emeraldNeo hover:bg-emeraldNeo hover:text-premiumDark transition-all duration-300 cursor-target">
+                Accès Terminal
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO : CONSTELLATION FLOTTANTE -->
+    <section id="hero" class="h-screen w-full flex items-center justify-center relative px-6 text-center">
+        <div class="max-w-4xl z-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-corporateBlue/10 border border-corporateBlue/20 text-xs text-corporateBlue uppercase tracking-widest font-mono mb-8 animate-pulse">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Chiffrement Militaire Complété
+            </div>
+            <h1 class="text-5xl md:text-8xl font-extrabold tracking-tight leading-none uppercase mb-8">
+                L'Intelligence <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-corporateBlue via-emeraldNeo to-white">Prédictive Absolue.</span>
+            </h1>
+            <p class="text-slate-400 text-lg md:text-xl max-w-2xl mx-auto font-light leading-relaxed mb-12">
+                Pilotez vos infrastructures de données et optimisez vos rendements décisionnels grâce à notre suite d'IA quantiques à haute vélocité.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#solutions" class="px-8 py-4 bg-corporateBlue text-white rounded-xl font-semibold text-sm uppercase tracking-wider shadow-lg shadow-corporateBlue/20 hover:bg-opacity-90 transition-all cursor-target">
+                    Déployer l'Écosystème
+                </a>
+                <a href="#data" class="pro-glass px-8 py-4 rounded-xl text-sm font-semibold uppercase tracking-wider border border-white/10 hover:border-white/30 transition-all cursor-target">
+                    Spécifications Techniques
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 01 : EXPERTISES (TRANSFORMATION EN MATRICE ARCHITECTURALE) -->
+    <section id="solutions" class="py-40 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="max-w-3xl mb-24 anim-trigger">
+                <span class="text-xs font-mono text-emeraldNeo uppercase tracking-widest block mb-3">// 01 / INFRASTRUCTURE</span>
+                <h2 class="text-4xl md:text-6xl font-black uppercase tracking-tight">Nos Pôles de Compétences Institutionnelles.</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="pro-glass p-10 rounded-2xl border border-white/5 hover:bg-slateCard/40 transition-all duration-300 group cursor-target">
+                    <div class="w-12 h-12 rounded-xl bg-corporateBlue/10 flex items-center justify-center text-corporateBlue mb-8 group-hover:scale-110 transition-transform">
+                        <i data-lucide="cpu"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Calcul Haute Performance</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Traitement de flux de données massifs en temps réel à latence quasi-nulle via architectures décentralisées.</p>
+                </div>
+
+                <div class="pro-glass p-10 rounded-2xl border border-white/5 hover:bg-slateCard/40 transition-all duration-300 group cursor-target">
+                    <div class="w-12 h-12 rounded-xl bg-emeraldNeo/10 flex items-center justify-center text-emeraldNeo mb-8 group-hover:scale-110 transition-transform">
+                        <i data-lucide="trending-up"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Modélisation Prédictive</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Anticipation des mouvements macro-économiques et des congestions réseaux par apprentissage profond.</p>
+                </div>
+
+                <div class="pro-glass p-10 rounded-2xl border border-white/5 hover:bg-slateCard/40 transition-all duration-300 group cursor-target">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400 mb-8 group-hover:scale-110 transition-transform">
+                        <i data-lucide="fingerprint"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Sécurité Cryptographique</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Protocoles de protection post-quantique assurant l'inviolabilité totale de vos actifs numériques.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 02 : ANALYSE (TRANSFORMATION EN VAGUES CINÉTIQUES D'OR / ÉMERAUDE) -->
+    <section id="data" class="py-40 relative z-10 bg-gradient-to-b from-transparent via-slateCard/20 to-transparent">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="anim-trigger">
+                <span class="text-xs font-mono text-goldLux uppercase tracking-widest block mb-3">// 02 / ANALYTICS DOCK</span>
+                <h2 class="text-4xl md:text-6xl font-black uppercase tracking-tight mb-8">Un contrôle analytique chirurgical.</h2>
+                <p class="text-slate-400 text-lg leading-relaxed mb-8">
+                    Notre tableau de bord unifié extrait la moelle de vos flux de données. Visualisez les corrélations complexes instantanément à travers des cartographies dynamiques propriétaires.
+                </p>
+                
+                <div class="space-y-4">
+                    <div class="flex items-start gap-4">
+                        <div class="w-6 h-6 rounded-full bg-goldLux/10 text-goldLux flex items-center justify-center text-xs mt-1 font-bold">1</div>
+                        <div>
+                            <h4 class="text-white font-semibold">Agrégation Multi-Sources</h4>
+                            <p class="text-slate-400 text-sm">Fusions de bases SQL, NoSQL et flux API cryptés en temps réel.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-6 h-6 rounded-full bg-goldLux/10 text-goldLux flex items-center justify-center text-xs mt-1 font-bold">2</div>
+                        <div>
+                            <h4 class="text-white font-semibold">Génération de Rapports IA</h4>
+                            <p class="text-slate-400 text-sm">Synthèse automatique rédigée par notre LLM privé sécurisé localement.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Mockup Ultra-Sleek -->
+            <div class="pro-glass p-6 rounded-2xl border border-white/10 shadow-2xl relative overflow-hidden">
+                <div class="flex items-center justify-between border-b border-white/5 pb-4 mb-6">
+                    <div class="flex items-center gap-2">
+                        <div class="w-2.5 h-2.5 rounded-full bg-red-500"></div>
+                        <div class="w-2.5 h-2.5 rounded-full bg-yellow-500"></div>
+                        <div class="w-2.5 h-2.5 rounded-full bg-green-500"></div>
+                        <span class="text-xs font-mono text-slate-500 ml-4">CORE_MONITOR.SYS</span>
+                    </div>
+                    <span class="text-[10px] font-mono bg-emeraldNeo/10 text-emeraldNeo px-2 py-0.5 rounded">ONLINE</span>
+                </div>
+                <div class="h-64 flex items-end gap-3 px-2">
+                    <div class="bg-corporateBlue/40 w-full rounded-t" style="height: 40%"></div>
+                    <div class="bg-emeraldNeo/40 w-full rounded-t" style="height: 75%"></div>
+                    <div class="bg-corporateBlue/60 w-full rounded-t" style="height: 55%"></div>
+                    <div class="bg-goldLux/40 w-full rounded-t" style="height: 90%"></div>
+                    <div class="bg-emeraldNeo/60 w-full rounded-t" style="height: 35%"></div>
+                    <div class="bg-corporateBlue/80 w-full rounded-t" style="height: 80%"></div>
+                </div>
+                <div class="mt-6 p-4 rounded-xl bg-premiumDark/60 font-mono text-xs text-slate-400 border border-white/5">
+                    <p class="text-emeraldNeo">// ALGORITHME DE RENDEMENT OPTIMISÉ</p>
+                    <p class="mt-1">> Alpha_Factor: 1.842 (Stabilité validée)</p>
+                    <p>> Risk_Ratio: 0.02% (Tolérance critique)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 03 : CHIFFRES (CONVERGENCE EN CŒUR QUANTIQUE HYPER-LUMINEUX) -->
+    <section id="metrics" class="py-40 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 text-center">
+            <span class="text-xs font-mono text-corporateBlue uppercase tracking-widest block mb-4">// AUDIT & VALIDATION</span>
+            <h2 class="text-4xl md:text-6xl font-black uppercase tracking-tight mb-24">La Performance en Métriques réelles.</h2>
+            
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-12 text-left" id="pro-counters">
+                <div class="border-t-2 border-corporateBlue pt-6">
+                    <h3 class="text-5xl md:text-7xl font-black tracking-tight text-white mb-2 counter-item" data-target="99.99">0</h3>
+                    <p class="text-xs font-mono text-slate-500 uppercase tracking-widest">Disponibilité Réseau %</p>
+                </div>
+                <div class="border-t-2 border-emeraldNeo pt-6">
+                    <h3 class="text-5xl md:text-7xl font-black tracking-tight text-white mb-2 counter-item" data-target="450">0</h3>
+                    <p class="text-xs font-mono text-slate-500 uppercase tracking-widest">Infrastructures Déployées</p>
+                </div>
+                <div class="border-t-2 border-goldLux pt-6">
+                    <h3 class="text-5xl md:text-7xl font-black tracking-tight text-white mb-2 counter-item" data-target="12">0</h3>
+                    <p class="text-xs font-mono text-slate-500 uppercase tracking-widest">Milliards d'Opérations / sec</p>
+                </div>
+                <div class="border-t-2 border-white pt-6">
+                    <h3 class="text-5xl md:text-7xl font-black tracking-tight text-white mb-2 counter-item" data-target="0.01">0</h3>
+                    <p class="text-xs font-mono text-slate-500 uppercase tracking-widest">Latence Globale (ms)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 04 : PORTAL / FORMULAIRE SÉCURISÉ -->
+    <section id="portal" class="py-40 relative z-10 border-t border-white/5 bg-premiumDark">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-xs font-mono text-emeraldNeo uppercase tracking-widest block mb-3">// INITIALIZE ENCRYPTED TRANSMISSION</span>
+                <h2 class="text-4xl font-bold uppercase tracking-tight">Ouvrir un Canal de Négociation</h2>
+            </div>
+
+            <form class="space-y-6 pro-glass p-8 md:p-12 rounded-2xl border border-white/5">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-mono text-slate-500 uppercase tracking-wider mb-2">Organisation / Entité</label>
+                        <input type="text" class="w-full bg-premiumDark/80 border border-white/10 rounded-lg px-4 py-3.5 text-white focus:outline-none focus:border-corporateBlue transition-colors text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-mono text-slate-500 uppercase tracking-wider mb-2">Coordonnées Officielles (Email)</label>
+                        <input type="email" class="w-full bg-premiumDark/80 border border-white/10 rounded-lg px-4 py-3.5 text-white focus:outline-none focus:border-emeraldNeo transition-colors text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-mono text-slate-500 uppercase tracking-wider mb-2">Protocole Requis</label>
+                    <textarea rows="4" class="w-full bg-premiumDark/80 border border-white/10 rounded-lg px-4 py-3.5 text-white focus:outline-none focus:border-goldLux transition-colors text-sm" placeholder="Décrivez la nature de l'intégration technologique désirée..."></textarea>
+                </div>
+                <button type="submit" class="w-full py-4 bg-white text-premiumDark font-bold uppercase tracking-widest text-xs rounded-lg hover:bg-emeraldNeo transition-colors cursor-target shadow-xl">
+                    Soumettre la Demande d'Audit
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER CHIC INSTITUTIONNEL -->
+    <footer class="py-12 border-t border-white/5 bg-premiumDark font-mono text-[11px] text-slate-600 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <p>© 2026 KRONOS TECHNOLOGIES GLOBAL HOLDINGS INC.</p>
+            <div class="flex gap-8">
+                <a href="#" class="hover:text-white transition-colors">SECURITY CORE</a>
+                <a href="#" class="hover:text-white transition-colors">COMPLIANCE PROTOCOLS</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS DE POINTE -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+
+    <script>
+        lucide.createIcons();
+
+        // =======================================================
+        // 1. ENGINE 3D MUTANT GLOBAL (PERFORMANT & ÉVOLUTIF)
+        // =======================================================
+        const canvas = document.getElementById('quantum-canvas');
+        const scene = new THREE.Scene();
+        
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.z = 5;
+
+        const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+        // Création du Système de Particules Quantique (La Base)
+        const pCount = 1200;
+        const geometry = new THREE.BufferGeometry();
+        const positions = new Float32Array(pCount * 3);
+        const originalPositions = new Float32Array(pCount * 3);
+
+        // Remplissage initial aléatoire (Nuage)
+        for(let i=0; i<pCount*3; i+=3) {
+            positions[i] = (Math.random() - 0.5) * 10;     // X
+            positions[i+1] = (Math.random() - 0.5) * 10;   // Y
+            positions[i+2] = (Math.random() - 0.5) * 5;    // Z
+
+            originalPositions[i] = positions[i];
+            originalPositions[i+1] = positions[i+1];
+            originalPositions[i+2] = positions[i+2];
+        }
+
+        geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        
+        const material = new THREE.PointsMaterial({
+            size: 0.035,
+            color: '#3B82F6', // Bleu corporate de base
+            transparent: true,
+            opacity: 0.6,
+            blending: THREE.AdditiveBlending
+        });
+
+        const particleSystem = new THREE.Points(geometry, material);
+        scene.add(particleSystem);
+
+        // Lumières
+        const mainLight = new THREE.PointLight('#00F5D4', 2, 30);
+        mainLight.position.set(2, 3, 4);
+        scene.add(mainLight);
+
+        // Variable d'état de morphing 3D selon le scroll
+        let currentMode = 0; // 0=Hero (Cloud), 1=Solutions (Matrix), 2=Analyse (Wave), 3=Metrics (Core)
+
+        // Mouse interactions inertial mechanics
+        let mouseX = 0, mouseY = 0;
+        window.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX / window.innerWidth) - 0.5;
+            mouseY = (e.clientY / window.innerHeight) - 0.5;
+        });
+
+        // Horloge d'animation
+        const clock = new THREE.Clock();
+
+        function renderLoop() {
+            const time = clock.getElapsedTime();
+            const posAttr = particleSystem.geometry.attributes.position;
+            
+            // Logique de mutation structurelle selon la section active
+            for (let i = 0; i < pCount; i++) {
+                let idx = i * 3;
+
+                if (currentMode === 0) {
+                    // HERO MODE : Flottement cosmique structuré libre
+                    posAttr.array[idx] = originalPositions[idx] + Math.sin(time * 0.2 + i) * 0.1;
+                    posAttr.array[idx+1] = originalPositions[idx+1] + Math.cos(time * 0.2 + i) * 0.1;
+                } 
+                else if (currentMode === 1) {
+                    // SOLUTIONS MODE : Cristallisation en grille/matrice géométrique stricte
+                    let row = i % 30;
+                    let col = Math.floor(i / 30) % 40;
+                    posAttr.array[idx] += ((row * 0.25 - 3.75) - posAttr.array[idx]) * 0.05;
+                    posAttr.array[idx+1] += ((col * 0.15 - 3) - posAttr.array[idx+1]) * 0.05;
+                    posAttr.array[idx+2] += (0 - posAttr.array[idx+2]) * 0.05;
+                }
+                else if (currentMode === 2) {
+                    // ANALYSE MODE : Ondes mathématiques fluides (Vagues)
+                    let u = posAttr.array[idx];
+                    posAttr.array[idx+1] += ((Math.sin(u * 1.5 + time * 2) * 0.6) - posAttr.array[idx+1]) * 0.08;
+                }
+                else if (currentMode === 3) {
+                    // METRICS MODE : Concentration absolue vers un noyau/trou noir sphérique
+                    let radius = 1.2;
+                    let theta = i * 0.1;
+                    let phi = i * 0.05;
+                    let targetX = radius * Math.sin(phi) * Math.cos(theta);
+                    let targetY = radius * Math.sin(phi) * Math.sin(theta);
+                    let targetZ = radius * Math.cos(phi);
+
+                    posAttr.array[idx] += (targetX - posAttr.array[idx]) * 0.05;
+                    posAttr.array[idx+1] += (targetY - posAttr.array[idx+1]) * 0.05;
+                    posAttr.array[idx+2] += (targetZ - posAttr.array[idx+2]) * 0.05;
+                }
+            }
+            posAttr.needsUpdate = true;
+
+            // Rotation globale passive
+            if(currentMode !== 1) {
+                particleSystem.rotation.y = time * 0.03;
+            }
+
+            // Suivi fluide de la caméra
+            camera.position.x += (mouseX * 2 - camera.position.x) * 0.05;
+            camera.position.y += (-mouseY * 2 - camera.position.y) * 0.05;
+            camera.lookAt(scene.position);
+
+            renderer.render(scene, camera);
+            requestAnimationFrame(renderLoop);
+        }
+        renderLoop();
+
+        // Responsive Resize window
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // =======================================================
+        // 2. MANAGEMENT DU INTERPOLATION SCROLL ET COULEUR (GSAP)
+        // =======================================================
+        gsap.registerPlugin(ScrollTrigger);
+
+        const lenis = new Lenis({ duration: 1.2, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+        lenis.on('scroll', ScrollTrigger.update);
+
+        // Système de déclenchement des métamorphoses 3D
+        ScrollTrigger.create({
+            trigger: "#hero", start: "top center", end: "bottom center",
+            onEnterBack: () => { currentMode = 0; gsap.to(material.color, { r: 0.23, g: 0.51, b: 0.96 }); } // Bleu
+        });
+
+        ScrollTrigger.create({
+            trigger: "#solutions", start: "top center", end: "bottom center",
+            onEnter: () => { currentMode = 1; gsap.to(material.color, { r: 0, g: 0.96, b: 0.83 }); }, // Émeraude
+            onEnterBack: () => { currentMode = 1; gsap.to(material.color, { r: 0, g: 0.96, b: 0.83 }); }
+        });
+
+        ScrollTrigger.create({
+            trigger: "#data", start: "top center", end: "bottom center",
+            onEnter: () => { currentMode = 2; gsap.to(material.color, { r: 0.83, g: 0.68, b: 0.21 }); }, // Or
+            onEnterBack: () => { currentMode = 2; gsap.to(material.color, { r: 0.83, g: 0.68, b: 0.21 }); }
+        });
+
+        ScrollTrigger.create({
+            trigger: "#metrics", start: "top center", end: "bottom center",
+            onEnter: () => { currentMode = 3; gsap.to(material.color, { r: 0.97, g: 0.98, b: 0.98 }); } // Blanc Pur Intel
+        });
+
+        // Animations des éléments d'interface
+        document.querySelectorAll('.anim-trigger').forEach(el => {
+            gsap.from(el, { scrollTrigger: { trigger: el, start: "top 80%" }, opacity: 0, y: 40, duration: 1, ease: "power3.out" });
+        });
+
+        // Compteurs Pro Incrémentaux
+        gsap.from("#pro-counters", {
+            scrollTrigger: {
+                trigger: "#pro-counters",
+                start: "top 85%",
+                onEnter: () => {
+                    document.querySelectorAll('.counter-item').forEach(item => {
+                        const target = parseFloat(item.getAttribute('data-target'));
+                        let current = 0;
+                        const increment = target / 30;
+                        const isFloat = target % 1 !== 0;
+
+                        const update = () => {
+                            current += increment;
+                            if(current < target) {
+                                item.innerText = isFloat ? current.toFixed(2) : Math.floor(current);
+                                setTimeout(update, 30);
+                            } else {
+                                item.innerText = target + (target === 99.99 ? "%" : target === 0.01 ? "ms" : "+");
+                            }
+                        };
+                        update();
+                    });
+                }
+            }
+        });
+
+        // =======================================================
+        // 3. CURSEUR CORPORATE INTERACTIF MILITAIRE
+        // =======================================================
+        const cDot = document.getElementById('pro-cursor');
+        const cRing = document.getElementById('pro-cursor-ring');
+
+        window.addEventListener('mousemove', (e) => {
+            gsap.to(cDot, { x: e.clientX, y: e.clientY, duration: 0.05 });
+            gsap.to(cRing, { x: e.clientX, y: e.clientY, duration: 0.2 });
+        });
+
+        document.querySelectorAll('.cursor-target, a, button').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                gsap.to(cRing, { width: 50, height: 50, borderColor: '#00F5D4', backgroundColor: 'rgba(0, 245, 212, 0.05)', duration: 0.2 });
+            });
+            item.addEventListener('mouseleave', () => {
+                gsap.to(cRing, { width: 30, height: 30, borderColor: 'rgba(0, 245, 212, 0.3)', backgroundColor: 'transparent', duration: 0.2 });
+            });
+        });
+    </script>
+</body>
+</html>
